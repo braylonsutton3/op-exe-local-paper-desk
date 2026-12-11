@@ -11,7 +11,7 @@ A local-first market-observation and paper-research prototype for MNQ. The proje
 - A TradingView Pine bridge source and an inbound webhook contract. Prior project records document a short candle-receipt check; at the time of packaging, the local feed was stale and the temporary external route was not confirmed active. The TradingView alert, current entitlement, and current external delivery have not been verified.
 - A separate J10 service that reads the observed-candle database, applies causal eligibility and readiness gates, and writes its own paper journal.
 - Modeled paper trade management, local SQLite persistence, health reporting, and a JSONL replay utility for separately labeled, owner-authorized data.
-- A zero-paid-API application prototype: the checked-in application code uses Python's standard library and browser-native HTML, CSS, and JavaScript. This does not mean that market data, a stable public endpoint, internet access, or provider permissions are guaranteed to be free.
+- A prototype with no paid API integration in the application. The dashboard and receiver use Python's standard library; the J10 research service also uses NumPy and pandas. The interface uses browser-native HTML, CSS, and JavaScript. Market data, a stable public endpoint, internet access, or provider permissions may still carry costs.
 
 ## Current readiness snapshot
 
