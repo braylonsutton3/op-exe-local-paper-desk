@@ -1,0 +1,9 @@
+//@version=6
+indicator("op.EXE MNQ candle bridge v1", overlay=true)
+valid = ticker.standard(syminfo.tickerid) == "CME_MINI:MNQ1!" and timeframe.period == "1"
+if barstate.isfirst and not valid
+    runtime.error("Use CME_MINI:MNQ1! on the 1-minute chart")
+if valid and barstate.isconfirmed
+    msg = '{"schema":"op.candle.v1","symbol":"' + ticker.standard(syminfo.tickerid) + '","interval":"1","closed":true,"time":' + str.tostring(int(time / 1000)) + ',"open":' + str.tostring(open, format.mintick) + ',"high":' + str.tostring(high, format.mintick) + ',"low":' + str.tostring(low, format.mintick) + ',"close":' + str.tostring(close, format.mintick) + ',"volume":' + str.tostring(volume) + '}'
+    alert(msg, alert.freq_once_per_bar_close)
+plot(na, title="Bridge active")

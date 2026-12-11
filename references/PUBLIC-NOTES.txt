@@ -1,0 +1,2 @@
+Personal frozen strategy documents and private research references are not part of this source package.
+See README.md and docs/IMPLEMENTATION-NOTES.md for the public implementation scope.

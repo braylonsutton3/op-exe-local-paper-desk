@@ -1,0 +1,24 @@
+# Local state and secrets
+data/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.log
+*.log.*
+webhook-token
+stable-route-*
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
